@@ -25,6 +25,11 @@ Root Stack (src/app/_layout.tsx)
 
 ```text
 campusstore-mobile/
+├── submissions/
+│   ├── README.md           # Milestone index (assignment1 through assignment10)
+│   ├── assignment1/        # A1 submission summary & checklist
+│   ├── ...
+│   └── assignment10/       # A10 submission summary & checklist
 ├── database/
 │   ├── schema.sql          # Assignment 6: category & products tables, FKs, checks, RLS
 │   ├── seed.sql            # Assignment 7: 6 campus categories + 18 campus products
@@ -144,6 +149,8 @@ One-to-many relationship: **`public.category` (1) → `public.products` (many)**
 ---
 
 ## Milestone Summary (A1–A10)
+
+Detailed milestone breakdowns and checklists live in [submissions/README.md](submissions/README.md) (`submissions/assignment1` through `submissions/assignment10`).
 
 - **A1–A2:** CampusStore themed Home header, location row, controlled search preview, and reusable `CategoryCard` grid.
 - **A3–A5:** Root Stack + Tabs navigation, dynamic `src/app/category/[id].tsx`, typed `ProductCard`, two-column `FlatList`, and `ADD` placeholder alert.
