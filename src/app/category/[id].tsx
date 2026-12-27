@@ -1,7 +1,3 @@
-import { useEffect, useState } from 'react';
-
-import { supabase } from '../../../utils/supabase';
-
 import {
   Stack,
   useLocalSearchParams,
@@ -17,10 +13,8 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import ProductCard from '@/components/ProductCard';
-import FloatingCartBar from '@/components/FloatingCartBar';
-
-import { useCart } from '@/context/CartContext';
-
+import { categories } from '@/data/categories';
+import { products } from '@/data/products';
 import type { Category } from '@/types/category';
 import type { Product } from '@/types/product';
 
@@ -29,89 +23,11 @@ export default function CategoryScreen() {
     id: string;
   }>();
 
-  const { totalItems } = useCart();
+  const category: Category | undefined =
+    categories.find((item) => item.id === id);
 
-  const [category, setCategory] =
-    useState<Category | undefined>();
-
-  const [categoryProducts, setCategoryProducts] =
-    useState<Product[]>([]);
-
-  const [loading, setLoading] = useState(true);
-
-  const [error, setError] = useState('');
-
-  useEffect(() => {
-    let active = true;
-
-    setLoading(true);
-    setError('');
-    setCategory(undefined);
-    setCategoryProducts([]);
-
-    async function load() {
-      if (!supabase) {
-        setError(
-          'Supabase is not configured. Check your .env file.'
-        );
-        setLoading(false);
-        return;
-      }
-
-      const [categoryResult, productResult] =
-        await Promise.all([
-          supabase
-            .from('category')
-            .select('id,name,image')
-            .eq('id', id)
-            .maybeSingle(),
-
-          supabase
-            .from('products')
-            .select(
-              'id,name,image,category_id,quantity,price'
-            )
-            .eq('category_id', id),
-        ]);
-
-      if (!active) return;
-
-      if (categoryResult.error) {
-        setError(
-          `Category: ${categoryResult.error.message}`
-        );
-      } else if (productResult.error) {
-        setError(
-          `Products: ${productResult.error.message}`
-        );
-      } else {
-        const row = categoryResult.data;
-
-        setCategory(
-          row
-            ? { ...row, id: String(row.id) }
-            : undefined
-        );
-
-        setCategoryProducts(
-          (productResult.data ?? []).map((item) => ({
-            ...item,
-            id: String(item.id),
-            category_id: String(item.category_id),
-            price: Number(item.price),
-          }))
-        );
-      }
-
-      setLoading(false);
-    }
-
-    void load();
-
-    return () => {
-      active = false;
-    };
-  }, [id]);
+  const categoryProducts: Product[] =
+    products.filter((product) => product.categoryId === id);
 
   const gridItems: {
     key: string;
@@ -140,27 +56,13 @@ export default function CategoryScreen() {
       />
 
       <View style={styles.content}>
-        {loading ? (
-          <Text style={styles.emptyText}>
-            Loading products...
-          </Text>
-        ) : error ? (
-          <Text style={styles.emptyText}>
-            {error}
-          </Text>
-        ) : category ? (
+        {category ? (
           <FlatList
             data={gridItems}
             keyExtractor={(item) => item.key}
             numColumns={2}
             columnWrapperStyle={styles.row}
-            contentContainerStyle={[
-              styles.listContent,
-
-              // Extra space when floating cart is visible
-              totalItems > 0 &&
-                styles.listContentWithCart,
-            ]}
+            contentContainerStyle={styles.listContent}
             ListHeaderComponent={
               <View style={styles.header}>
                 <Text style={styles.heading}>
@@ -175,11 +77,7 @@ export default function CategoryScreen() {
             }
             renderItem={({ item }) => (
               <View style={styles.productWrapper}>
-                {item.product && (
-                  <ProductCard
-                    product={item.product}
-                  />
-                )}
+                {item.product && <ProductCard product={item.product} />}
               </View>
             )}
             ListEmptyComponent={
@@ -202,8 +100,6 @@ export default function CategoryScreen() {
           </View>
         )}
 
-        {/* NEW: Floating Cart Bar */}
-        <FloatingCartBar />
       </View>
     </SafeAreaView>
   );
@@ -224,11 +120,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingTop: 20,
     paddingBottom: 24,
-  },
-
-  // NEW: Prevent cart bar from hiding last product
-  listContentWithCart: {
-    paddingBottom: 110,
   },
 
   header: {

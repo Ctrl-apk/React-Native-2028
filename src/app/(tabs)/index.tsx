@@ -1,5 +1,5 @@
 
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 
 import {
   View,
@@ -14,30 +14,12 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 
-import { supabase } from '../../../utils/supabase';
+import { categories } from '@/data/categories';
 import CategoryCard from '@/components/CategoryCard';
 import type { Category } from '@/types/category';
 
 export default function HomeScreen() {
   const router = useRouter();
-  const [categoryList, setCategoryList] = useState<Category[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
-  useEffect(() => {
-    if (!supabase) {
-      setError('Supabase is not configured. Check your .env file.');
-      setLoading(false);
-      return;
-    }
-    let active = true;
-    supabase.from('category').select('id,name,image').then(({ data, error }) => {
-      if (!active) return;
-      if (error) setError(error.message);
-      else setCategoryList((data ?? []).map(item => ({ ...item, id: String(item.id) })));
-      setLoading(false);
-    });
-    return () => { active = false; };
-  }, []);
   // Search state
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -63,7 +45,7 @@ export default function HomeScreen() {
         <View style={styles.topRow}>
           <View style={styles.brandContainer}>
             <RNText style={styles.brand}>
-              QUICKKART
+              CAMPUSSTORE
             </RNText>
 
             <RNText style={styles.deliveryTime}>
@@ -71,17 +53,7 @@ export default function HomeScreen() {
             </RNText>
           </View>
 
-          {/* Temporary signup entry point until auth navigation is implemented. */}
-          <Pressable
-            style={styles.profileIcon}
-            onPress={() => router.push('/profile')}
-            accessibilityRole="button"
-            accessibilityLabel="Open profile"
-          >
-            <RNText style={styles.profileEmoji}>
-              👤
-            </RNText>
-          </Pressable>
+          <RNText style={styles.profileEmoji}>Campus essentials</RNText>
         </View>
 
         <View style={styles.locationRow}>
@@ -111,7 +83,7 @@ export default function HomeScreen() {
 
           <TextInput
             style={styles.searchInput}
-            placeholder="Search for milk, bread, fruits..."
+            placeholder="Search campus essentials..."
             placeholderTextColor="#9CA3AF"
             value={searchQuery}
             onChangeText={setSearchQuery}
@@ -158,11 +130,8 @@ export default function HomeScreen() {
             Shop by Category
           </RNText>
 
-          {loading && <RNText>Loading categories...</RNText>}
-          {!!error && <RNText>{error}</RNText>}
-          {!loading && !error && categoryList.length === 0 && <RNText>No categories available.</RNText>}
           <View style={styles.categoryGrid}>
-            {categoryList.map((category) => (
+            {categories.map((category) => (
               <View
                 key={category.id}
                 style={styles.categoryWrapper}

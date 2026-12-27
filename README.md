@@ -1,56 +1,106 @@
-# Welcome to your Expo app 👋
+# CampusStore
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+CampusStore is a campus essentials browsing app built with Expo and React Native for the five progressive A1-A5 assignments.
 
-## Get started
+It is intentionally limited to the browsing interface. It does not include a backend, authentication, persistent storage, cart state, checkout or payment processing.
 
-1. Install dependencies
+## Setup
 
-   ```bash
-   npm install
-   ```
+Requirements:
 
-2. Start the app
+- Node.js and npm
+- Expo CLI provided locally by the project
+- An Android emulator, iOS simulator or Expo Go device
 
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+Run:
 
 ```bash
-npm run reset-project
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## Folder structure
 
-### Other setup steps
+```text
+src/
+  app/
+    _layout.tsx
+    (tabs)/
+      _layout.tsx
+      index.tsx
+      explore.tsx
+    category/
+      [id].tsx
+  components/
+    CategoryCard.tsx
+    ProductCard.tsx
+  data/
+    categories.ts
+    products.ts
+  types/
+    category.ts
+    product.ts
+assets/
+  images/
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## Navigation
 
-## Learn more
+- Home and Explore are root tabs.
+- Home renders category cards from `src/data/categories.ts`.
+- Pressing a card pushes `/category/[id]` with that category's stable string ID.
+- `[id].tsx` uses `find` for the category and `filter` for matching products.
+- Back navigation returns to the Home tab.
+- Unknown IDs show `Category not found`; a valid category with no products shows an empty-catalogue message.
 
-To learn more about developing your project with Expo, look at the following resources:
+## TypeScript models
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```ts
+export type Category = {
+  id: string;
+  name: string;
+  image: string;
+};
 
-## Join the community
+export type Product = {
+  id: string;
+  name: string;
+  image: string;
+  categoryId: string;
+  quantity: string;
+  price: number;
+};
+```
 
-Join our community of developers creating universal apps.
+## Test scenarios
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+| Scenario | Expected result |
+| --- | --- |
+| Launch app | CampusStore header, search, categories and tabs render |
+| Enter text in search | Preview says `Searching for: ...`; clear button appears |
+| Clear search | Search preview and clear button disappear |
+| Press a category | Correct dynamic category screen opens |
+| Open `/category/999` | `Category not found` is shown |
+| Open `Art & Dorm` | Valid empty-category message is shown |
+| Open a populated category | Only matching products appear in two columns |
+| Odd product count | Cards remain even-width with a layout-only empty cell |
+| Press ADD | Alert identifies the product and says the cart is coming soon |
+| Press Back | Previous tab or Home screen is restored |
+
+## Screenshots
+
+Place final redacted screenshots for A1-A5 in this section or in a submission attachment. A screenshot should show:
+
+1. Home and search preview
+2. Two-column category products
+3. Valid empty category
+4. Unknown category
+5. Product-specific ADD placeholder
+
+## Assignment milestones
+
+- `assignment-1`: static CampusStore home shell
+- `assignment-2`: controlled search and reusable category grid
+- `assignment-3`: Expo Router tabs and dynamic category route
+- `assignment-4`: typed local products and reusable product cards
+- `assignment-5`: two-column FlatList, header, empty state and final polish
