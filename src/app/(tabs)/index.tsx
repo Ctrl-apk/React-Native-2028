@@ -49,11 +49,9 @@ export default function HomeScreen() {
             </RNText>
 
             <RNText style={styles.deliveryTime}>
-              Delivery in 10 minutes
+              Ready for your next class
             </RNText>
           </View>
-
-          <RNText style={styles.profileEmoji}>Campus essentials</RNText>
         </View>
 
         <View style={styles.locationRow}>
@@ -67,7 +65,7 @@ export default function HomeScreen() {
             </RNText>
 
             <RNText style={styles.address}>
-              Electronic City, Bengaluru
+              Campus Center
             </RNText>
           </View>
         </View>
@@ -128,6 +126,10 @@ export default function HomeScreen() {
 
           <RNText style={styles.sectionTitle}>
             Shop by Category
+          </RNText>
+
+          <RNText style={styles.sectionIntro}>
+            Find everyday campus essentials for class, snacks and your dorm.
           </RNText>
 
           <View style={styles.categoryGrid}>
@@ -296,6 +298,13 @@ const styles = StyleSheet.create({
     fontSize: 21,
     fontWeight: 'bold',
     color: '#18181B',
+    marginBottom: 6,
+  },
+
+  sectionIntro: {
+    fontSize: 14,
+    color: '#52525B',
+    lineHeight: 20,
     marginBottom: 18,
   },
 

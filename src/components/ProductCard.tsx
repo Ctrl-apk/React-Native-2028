@@ -1,6 +1,5 @@
 
 import {
-  Alert,
   Image,
   Pressable,
   StyleSheet,
@@ -12,18 +11,13 @@ import type { Product } from '@/types/product';
 
 type ProductCardProps = {
   product: Product;
+  onAdd: (product: Product) => void;
 };
 
 export default function ProductCard({
   product,
+  onAdd,
 }: ProductCardProps) {
-  const handleAdd = () => {
-    Alert.alert(
-      product.name,
-      `${product.name}: cart is coming soon`
-    );
-  };
-
   return (
     <View style={styles.card}>
       <View style={styles.imageContainer}>
@@ -50,7 +44,7 @@ export default function ProductCard({
 
         <Pressable
           style={styles.addButton}
-          onPress={handleAdd}
+          onPress={() => onAdd(product)}
           accessibilityRole="button"
           accessibilityLabel={`Add ${product.name} to cart`}
         >

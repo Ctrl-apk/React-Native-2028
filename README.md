@@ -1,8 +1,6 @@
 # CampusStore
 
-CampusStore is a campus essentials browsing app built with Expo and React Native for the five progressive A1-A5 assignments.
-
-It is intentionally limited to the browsing interface. It does not include a backend, authentication, persistent storage, cart state, checkout or payment processing.
+CampusStore is a campus essentials browsing app built with Expo and React Native for five progressive A1-A5 assignments. It uses local catalogue data and remains a product-browsing interface.
 
 ## Setup
 

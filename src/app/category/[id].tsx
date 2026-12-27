@@ -4,6 +4,7 @@ import {
 } from 'expo-router';
 
 import {
+  Alert,
   FlatList,
   StyleSheet,
   Text,
@@ -29,20 +30,12 @@ export default function CategoryScreen() {
   const categoryProducts: Product[] =
     products.filter((product) => product.categoryId === id);
 
-  const gridItems: {
-    key: string;
-    product: Product | null;
-  }[] = categoryProducts.map((product) => ({
-    key: `product-${product.id}`,
-    product,
-  }));
-
-  if (gridItems.length % 2 !== 0) {
-    gridItems.push({
-      key: 'empty-column',
-      product: null,
-    });
-  }
+  const handleAdd = (product: Product) => {
+    Alert.alert(
+      product.name,
+      `${product.name}: cart is coming soon`
+    );
+  };
 
   return (
     <SafeAreaView
@@ -58,8 +51,8 @@ export default function CategoryScreen() {
       <View style={styles.content}>
         {category ? (
           <FlatList
-            data={gridItems}
-            keyExtractor={(item) => item.key}
+            data={categoryProducts}
+            keyExtractor={(item) => item.id}
             numColumns={2}
             columnWrapperStyle={styles.row}
             contentContainerStyle={styles.listContent}
@@ -77,7 +70,10 @@ export default function CategoryScreen() {
             }
             renderItem={({ item }) => (
               <View style={styles.productWrapper}>
-                {item.product && <ProductCard product={item.product} />}
+                <ProductCard
+                  product={item}
+                  onAdd={handleAdd}
+                />
               </View>
             )}
             ListEmptyComponent={
