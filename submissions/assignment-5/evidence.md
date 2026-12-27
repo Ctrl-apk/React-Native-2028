@@ -8,7 +8,7 @@
 | Header title and real product count | [category screen](/Users/shifa/React-Native-2028/src/app/category/[id].tsx) | Inspect ListHeaderComponent | Completed |
 | Valid empty category explains that no products exist | [category screen](/Users/shifa/React-Native-2028/src/app/category/[id].tsx) | Inspect ListEmptyComponent and Art & Dorm data | Completed |
 | Unknown category has a distinct not-found view | [category screen](/Users/shifa/React-Native-2028/src/app/category/[id].tsx) | Inspect not-found branch | Completed |
-| ADD remains product-specific placeholder Alert | [ProductCard.tsx](/Users/shifa/React-Native-2028/src/components/ProductCard.tsx) | Inspect and press ADD | Completed |
+| ADD remains product-specific placeholder Alert | [category screen](/Users/shifa/React-Native-2028/src/app/category/[id].tsx) and [ProductCard.tsx](/Users/shifa/React-Native-2028/src/components/ProductCard.tsx) | Inspect and press ADD | Not verified |
 | Back, tabs and Home features remain available | App route files | Runtime navigation test | Not verified |
 | README documents navigation, tree, models and tests | [project README](/Users/shifa/React-Native-2028/README.md) | Inspect README sections | Completed |
 | At least four populated route categories and eight products | [categories.ts](/Users/shifa/React-Native-2028/src/data/categories.ts) and [products.ts](/Users/shifa/React-Native-2028/src/data/products.ts) | Count arrays and relationships | Completed |

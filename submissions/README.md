@@ -38,7 +38,7 @@ Explore tab
 - `assignment-4`
 - `assignment-5`
 
-All current tags point to the same repository commit because the earlier milestone history was not available as separate commits. This submission should not claim separate implementation commits without restoring that history.
+All five existing tags point to `414e9fc`, while the final A1-A5 implementation commit is `bfcf4c8`. The tags therefore do not mark separate milestone commits and must not be presented as such.
 
 ## Verification summary
 

@@ -9,7 +9,7 @@
 | ProductCard accepts product and typed onAdd callback | [ProductCard.tsx](/Users/shifa/React-Native-2028/src/components/ProductCard.tsx) | Inspect component props | Completed |
 | Card displays name, image, quantity and ₹ price | [ProductCard.tsx](/Users/shifa/React-Native-2028/src/components/ProductCard.tsx) | Inspect rendered elements | Completed |
 | Category uses filter and renders matching cards | [category screen](/Users/shifa/React-Native-2028/src/app/category/[id].tsx) | Inspect filter and renderItem/cards | Completed |
-| ADD is product-specific placeholder Alert | [ProductCard.tsx](/Users/shifa/React-Native-2028/src/components/ProductCard.tsx) | Inspect Alert text and runtime press | Completed |
+| ADD is product-specific placeholder Alert | [category screen](/Users/shifa/React-Native-2028/src/app/category/[id].tsx) and [ProductCard.tsx](/Users/shifa/React-Native-2028/src/components/ProductCard.tsx) | Inspect callback and Alert text; runtime press still pending | Not verified |
 | No real cart state or storage | Source tree and ProductCard | Search source for cart/state/storage APIs | Completed |
 | Unknown category remains handled | [category screen](/Users/shifa/React-Native-2028/src/app/category/[id].tsx) | Inspect category branch | Completed |
 | Runtime category filtering and Alert | Running app | Press categories and ADD | Not verified |
