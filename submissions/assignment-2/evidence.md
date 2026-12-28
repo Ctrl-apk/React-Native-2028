@@ -11,5 +11,5 @@
 | Card renders image and name accessibly | [CategoryCard.tsx](/Users/shifa/React-Native-2028/src/components/CategoryCard.tsx) | Inspect Image, Text and accessibilityRole | Completed |
 | Home maps categories into a responsive wrapped grid | [index.tsx](/Users/shifa/React-Native-2028/src/app/(tabs)/index.tsx) | Inspect `categories.map`, stable key and wrapper width | Completed |
 | A2 category Alert is superseded by A3 navigation | [index.tsx](/Users/shifa/React-Native-2028/src/app/(tabs)/index.tsx) | Compare current final implementation to progression | Not applicable |
-| Controlled search runtime behavior | [index.tsx](/Users/shifa/React-Native-2028/src/app/(tabs)/index.tsx) | Run app and interact with search | Not verified |
-| Category grid runtime behavior | [index.tsx](/Users/shifa/React-Native-2028/src/app/(tabs)/index.tsx) | Run app on phone/emulator | Not verified |
+| Controlled search runtime behavior | [index.tsx](/Users/shifa/React-Native-2028/src/app/(tabs)/index.tsx) | Ran Expo web and entered `notebook` | Completed |
+| Category grid runtime behavior | [index.tsx](/Users/shifa/React-Native-2028/src/app/(tabs)/index.tsx) | Ran Expo web and viewed all six categories | Completed |

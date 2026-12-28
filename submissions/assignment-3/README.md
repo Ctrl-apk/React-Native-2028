@@ -41,4 +41,6 @@ Press a category card, open `/category/999`, and use the platform Back action or
 
 ## Screenshot references
 
-No genuine screenshots have been captured. Pending examples: tab navigation, a valid category route and the invalid category route.
+- [Valid category and Back test](screenshots/back-to-home.png)
+- [Explore tab](screenshots/explore-tab-final.png)
+- [Invalid category](screenshots/invalid-category-final.png)

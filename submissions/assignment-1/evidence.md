@@ -2,7 +2,7 @@
 
 | Requirement | Implementation file | Verification method | Status |
 | --- | --- | --- | --- |
-| Expo app renders CampusStore Home | [index.tsx](/Users/shifa/React-Native-2028/src/app/(tabs)/index.tsx) | Source inspection and running-app launch | Not verified |
+| Expo app renders CampusStore Home | [index.tsx](/Users/shifa/React-Native-2028/src/app/(tabs)/index.tsx) | Source inspection and running-app launch | Completed |
 | Header includes app name, tagline and campus location | [index.tsx](/Users/shifa/React-Native-2028/src/app/(tabs)/index.tsx) | Inspect header, branding and location rows | Completed |
 | Header uses a horizontal flex row | [index.tsx](/Users/shifa/React-Native-2028/src/app/(tabs)/index.tsx) | Inspect `topRow` style and `flexDirection: 'row'` | Completed |
 | Search-area TextInput has an informative placeholder | [index.tsx](/Users/shifa/React-Native-2028/src/app/(tabs)/index.tsx) | Inspect TextInput placeholder | Completed |
@@ -13,4 +13,4 @@
 
 ## Acceptance verification
 
-Runtime launch and screenshots: **Pending**. Source structure: **Completed**.
+Runtime launch: **Completed**. Genuine screenshot: [home-final.png](screenshots/home-final.png).

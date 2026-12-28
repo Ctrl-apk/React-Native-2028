@@ -43,4 +43,4 @@ Open the Home tab on a phone, emulator or web preview. Verify that the brand, ta
 
 ## Screenshot references
 
-No genuine screenshots have been captured. Place redacted running-app screenshots in `screenshots/` with names such as `home.png`, `header-search.png` and `category-section.png`.
+- [Home screen](screenshots/home-final.png)

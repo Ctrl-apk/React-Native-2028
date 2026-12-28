@@ -46,4 +46,4 @@ Open a populated category and press ADD. The Alert title and message should iden
 
 ## Screenshot references
 
-No genuine screenshots have been captured. Pending examples: product cards and product-specific ADD Alert.
+- [Product card grid](../assignment-5/screenshots/flatlist-grid-final.png)

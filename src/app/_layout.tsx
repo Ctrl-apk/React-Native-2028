@@ -5,14 +5,20 @@ import {
   ThemeProvider,
 } from 'expo-router';
 
-import { useColorScheme } from 'react-native';
+import { Platform, useColorScheme } from 'react-native';
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
 
   return (
     <ThemeProvider
-      value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}
+      value={
+        Platform.OS === 'web'
+          ? DefaultTheme
+          : colorScheme === 'dark'
+            ? DarkTheme
+            : DefaultTheme
+      }
     >
       <Stack>
         <Stack.Screen

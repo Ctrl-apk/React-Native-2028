@@ -12,4 +12,5 @@
 | ADD is product-specific placeholder Alert | [category screen](/Users/shifa/React-Native-2028/src/app/category/[id].tsx) and [ProductCard.tsx](/Users/shifa/React-Native-2028/src/components/ProductCard.tsx) | Inspect callback and Alert text; runtime press still pending | Not verified |
 | No real cart state or storage | Source tree and ProductCard | Search source for cart/state/storage APIs | Completed |
 | Unknown category remains handled | [category screen](/Users/shifa/React-Native-2028/src/app/category/[id].tsx) | Inspect category branch | Completed |
-| Runtime category filtering and Alert | Running app | Press categories and ADD | Not verified |
+| Runtime category filtering | Running app | Opened Stationery and verified two matching products | Completed |
+| Native ADD Alert display | Running app | Source verified; native device screenshot remains pending | Not verified |

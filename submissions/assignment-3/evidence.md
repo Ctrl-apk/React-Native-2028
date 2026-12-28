@@ -9,5 +9,5 @@
 | Detail route uses typed params and `find` | [category screen](/Users/shifa/React-Native-2028/src/app/category/[id].tsx) | Inspect typed id and categories.find | Completed |
 | Stack title uses optional chaining/nullish fallback | [category screen](/Users/shifa/React-Native-2028/src/app/category/[id].tsx) | Inspect Stack.Screen title | Completed |
 | Invalid ID shows Category not found | [category screen](/Users/shifa/React-Native-2028/src/app/category/[id].tsx) | Inspect not-found branch | Completed |
-| Back navigation works | Expo Router and route stack | Runtime navigation test | Not verified |
-| Tab/detail navigation runtime | Multiple app routes | Run app and navigate | Not verified |
+| Back navigation works | Expo Router and route stack | Opened Stationery and used browser Back | Completed |
+| Tab/detail navigation runtime | Multiple app routes | Tested Home, Explore and category routes | Completed |

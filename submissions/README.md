@@ -10,11 +10,11 @@ The submissions cover only the five progressive A1-A5 milestones.
 
 | Assignment | Marks | Documentation | Status |
 | --- | ---: | --- | --- |
-| [A1 - Foundation](assignment-1/README.md) | 20 | [Evidence](assignment-1/evidence.md) | Source verified; screenshots pending |
-| [A2 - Interactive Home](assignment-2/README.md) | 20 | [Evidence](assignment-2/evidence.md) | Source verified; screenshots pending |
-| [A3 - Category Navigation](assignment-3/README.md) | 20 | [Evidence](assignment-3/evidence.md) | Source verified; screenshots pending |
-| [A4 - Products and Cards](assignment-4/README.md) | 20 | [Evidence](assignment-4/evidence.md) | Source verified; screenshots pending |
-| [A5 - Complete Browsing](assignment-5/README.md) | 20 | [Evidence](assignment-5/evidence.md) | Source verified; runtime verification pending |
+| [A1 - Foundation](assignment-1/README.md) | 20 | [Evidence](assignment-1/evidence.md) | Runtime and source verified |
+| [A2 - Interactive Home](assignment-2/README.md) | 20 | [Evidence](assignment-2/evidence.md) | Runtime and source verified |
+| [A3 - Category Navigation](assignment-3/README.md) | 20 | [Evidence](assignment-3/evidence.md) | Runtime and source verified |
+| [A4 - Products and Cards](assignment-4/README.md) | 20 | [Evidence](assignment-4/evidence.md) | Source verified; native Alert display pending |
+| [A5 - Complete Browsing](assignment-5/README.md) | 20 | [Evidence](assignment-5/evidence.md) | Runtime and source verified |
 
 Total: **100 marks**.
 
@@ -47,5 +47,5 @@ All five existing tags point to `414e9fc`, while the final A1-A5 implementation 
 - A3 Stack/tabs and dynamic routing are present.
 - A4 local typed products and reusable cards are present.
 - A5 two-column FlatList and distinct not-found/empty UI behavior are present.
-- Genuine running screenshots have not been captured.
-- Validation could not run because Node/npm tooling was unavailable during the previous check.
+- Genuine running screenshots are stored in each assignment's `screenshots/` directory.
+- Expo web, TypeScript and lint validation are available in the current environment.

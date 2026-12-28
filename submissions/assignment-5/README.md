@@ -46,4 +46,6 @@ Run Expo, open populated categories, open `/category/art-dorm`, open `/category/
 
 ## Screenshot references
 
-No genuine screenshots have been captured. Pending examples: two-column grid, header, empty category, invalid category and final Home.
+- [Two-column FlatList](screenshots/flatlist-grid-final.png)
+- [Valid empty category](screenshots/empty-category-final.png)
+- [Invalid category](../assignment-3/screenshots/invalid-category-final.png)

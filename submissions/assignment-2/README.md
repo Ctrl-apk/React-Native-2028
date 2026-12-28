@@ -43,4 +43,5 @@ Enter text in the search field, clear it, browse the category grid and press a c
 
 ## Screenshot references
 
-No genuine screenshots have been captured. Suggested pending files: `controlled-search.png`, `search-preview.png`, `category-grid.png` and `category-navigation.png`.
+- [Category grid](../assignment-1/screenshots/home-final.png)
+- [Search preview](screenshots/search-preview-final.png)
